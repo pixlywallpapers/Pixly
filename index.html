@@ -1,0 +1,788 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111111">
+
+    <title>Pixly - Discover Wallpapers</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+<!-- ================= AUTHENTICATION ================= -->
+
+
+<!-- ================= AUTHENTICATION ================= -->
+
+<div class="auth-container" id="authContainer" hidden>
+
+    <!-- WELCOME SCREEN -->
+
+    <section class="auth-screen" id="welcomeScreen">
+
+        <a href="#" class="logo">Pixly<span>.</span></a>
+
+        <div class="auth-content">
+
+            <p class="eyebrow">WELCOME TO PIXLY</p>
+
+            <h1>Make your screen <span>beautiful.</span></h1>
+
+            <p>Discover beautiful wallpapers and create a space that feels like yours.</p>
+
+            <button type="button" id="showSignup" class="auth-primary">
+                Create an account
+            </button>
+
+            <button type="button" id="showLogin" class="auth-secondary">
+                Sign in
+            </button>
+
+        </div>
+
+        <p class="auth-footer">Your screen. Your style. Your Pixly.</p>
+
+    </section>
+
+
+    <!-- SIGN UP SCREEN -->
+
+    <section class="auth-screen" id="signupScreen" hidden>
+
+        <a href="#" class="logo">Pixly<span>.</span></a>
+
+        <div class="auth-content">
+
+            <p class="eyebrow">GET STARTED</p>
+
+            <h1>Create your <span>account.</span></h1>
+
+            <p>Join Pixly and start building your personal wallpaper collection.</p>
+
+            <form id="signupForm">
+
+                <label for="signupUsername">Username</label>
+                <input
+                    type="text"
+                    id="signupUsername"
+                    placeholder="Choose a username"
+                    required
+                    minlength="3"
+                    maxlength="30"
+                    autocomplete="username"
+                >
+
+                <label for="signupDisplayName">Display name</label>
+                <input
+                    type="text"
+                    id="signupDisplayName"
+                    placeholder="Your name"
+                    required
+                    maxlength="50"
+                    autocomplete="name"
+                >
+
+                <label for="signupEmail">Email address</label>
+                <input
+                    type="email"
+                    id="signupEmail"
+                    placeholder="Enter your email"
+                    required
+                    autocomplete="email"
+                >
+
+                <label for="signupPassword">Password</label>
+                <input
+                    type="password"
+                    id="signupPassword"
+                    placeholder="Create a password"
+                    required
+                    minlength="8"
+                    autocomplete="new-password"
+                >
+
+                <button type="submit" class="auth-primary">
+                    Create account
+                </button>
+
+                <p id="signupMessage" class="auth-message" role="status"></p>
+
+            </form>
+
+            <p class="auth-switch">
+                Already have an account?
+                <button type="button" id="backToLogin">Sign in</button>
+            </p>
+
+            <button type="button" class="auth-back" id="signupBack">
+                Back
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- LOGIN SCREEN -->
+
+    <section class="auth-screen" id="loginScreen" hidden>
+
+        <a href="#" class="logo">Pixly<span>.</span></a>
+
+        <div class="auth-content">
+
+            <p class="eyebrow">WELCOME BACK</p>
+
+            <h1>Sign in to <span>Pixly.</span></h1>
+
+            <p>Continue discovering wallpapers you love.</p>
+
+            <form id="loginForm">
+
+                <label for="loginEmail">Email address</label>
+                <input
+                    type="email"
+                    id="loginEmail"
+                    placeholder="Enter your email"
+                    required
+                    autocomplete="email"
+                >
+
+                <label for="loginPassword">Password</label>
+                <input
+                    type="password"
+                    id="loginPassword"
+                    placeholder="Enter your password"
+                    required
+                    autocomplete="current-password"
+                >
+
+                <button type="button" id="showForgotPassword" class="auth-forgot">
+                    Forgot password?
+                </button>
+
+                <button type="submit" class="auth-primary">
+                    Sign in
+                </button>
+
+                <p id="loginMessage" class="auth-message" role="status"></p>
+
+            </form>
+
+            <p class="auth-switch">
+                Don't have an account?
+                <button type="button" id="loginToSignup">Create account</button>
+            </p>
+
+            <button type="button" class="auth-back" id="loginBack">
+                Back
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- FORGOT PASSWORD SCREEN -->
+
+    <section class="auth-screen" id="forgotPasswordScreen" hidden>
+
+        <a href="#" class="logo">Pixly<span>.</span></a>
+
+        <div class="auth-content">
+
+            <p class="eyebrow">ACCOUNT RECOVERY</p>
+
+            <h1>Reset your <span>password.</span></h1>
+
+            <p>Enter your email address and we'll send you a password reset link.</p>
+
+            <form id="forgotPasswordForm">
+
+                <label for="resetEmail">Email address</label>
+
+                <input
+                    type="email"
+                    id="resetEmail"
+                    placeholder="Enter your email"
+                    required
+                    autocomplete="email"
+                >
+
+                <button type="submit" class="auth-primary">
+                    Send reset link
+                </button>
+
+                <p id="resetMessage" class="auth-message" role="status"></p>
+
+            </form>
+
+            <button type="button" class="auth-back" id="forgotBack">
+                Back to sign in
+            </button>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+
+<!-- ================= MAIN APPLICATION ================= -->
+
+<div class="app" id="appContainer" hidden>
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <a href="#" class="logo">Pixly<span>.</span></a>
+
+        <div class="sidebar-content">
+
+            <p class="sidebar-label">MENU</p>
+
+            <nav class="side-navigation">
+
+                <button class="side-link active" data-page="homePage">
+                    <i data-lucide="house"></i>
+                    <span>Home</span>
+                </button>
+
+                <button class="side-link" data-page="collectionsPage">
+                    <i data-lucide="layers"></i>
+                    <span>Collections</span>
+                </button>
+
+                <button class="side-link" data-page="savedPage">
+                    <i data-lucide="bookmark"></i>
+                    <span>Saved</span>
+                </button>
+
+                <button class="side-link" data-page="notificationsPage">
+                    <i data-lucide="bell"></i>
+                    <span>Notifications</span>
+                    <span class="notification-dot"></span>
+                </button>
+
+                <button class="side-link" data-page="favouritesPage">
+                    <i data-lucide="heart"></i>
+                    <span>Favourites</span>
+                </button>
+
+            </nav>
+
+            <p class="sidebar-label account-label">ACCOUNT</p>
+
+            <nav class="side-navigation">
+
+                <button class="side-link" data-page="profilePage">
+                    <i data-lucide="user-round"></i>
+                    <span>Profile</span>
+                </button>
+
+                <button class="side-link" data-page="settingsPage">
+                    <i data-lucide="settings-2"></i>
+                    <span>Settings</span>
+                </button>
+
+            </nav>
+
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <span class="version">PIXLY © 2026</span>
+
+        </div>
+
+        <!-- RESIZE HANDLE -->
+        <div class="sidebar-resize-handle" id="sidebarResizeHandle"></div>
+
+    </aside>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div class="mobile-brand">
+                <a href="#" class="logo">Pixly<span>.</span></a>
+            </div>
+
+            <div class="topbar-spacer"></div>
+
+            <button class="icon-button theme-toggle"
+                    id="themeToggle"
+                    aria-label="Switch theme">
+                <i data-lucide="sun" id="themeIcon"></i>
+            </button>
+
+            <button class="icon-button"
+                    data-goto="notificationsPage"
+                    aria-label="Notifications">
+                <i data-lucide="bell"></i>
+            </button>
+
+            <button class="profile-mini"
+                    data-goto="profilePage"
+                    aria-label="Profile">
+                P
+            </button>
+
+        </header>
+
+
+        <!-- ================= HOME PAGE ================= -->
+
+        <section class="page active" id="homePage">
+
+            <div class="welcome">
+                <p class="eyebrow">YOUR DAILY INSPIRATION</p>
+
+                <h1>
+                    Discover your next
+                    <span>wallpaper.</span>
+                </h1>
+
+                <p class="subtitle">
+                    Beautiful wallpapers to make your screen yours.
+                </p>
+            </div>
+
+
+            <!-- SEARCH -->
+
+            <div class="search-box">
+
+                <i data-lucide="search"></i>
+
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search wallpapers..."
+                    autocomplete="off"
+                >
+
+                <i data-lucide="sliders-horizontal"></i>
+
+            </div>
+
+
+            <!-- SECTION HEADING -->
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">EXPLORE</p>
+                    <h2>Popular wallpapers</h2>
+                </div>
+
+                <span class="small-label">Discover all</span>
+
+            </div>
+
+
+            <!-- CATEGORY FILTERS -->
+
+            <div class="categories">
+
+                <button class="category active" data-category="All">All</button>
+                <button class="category" data-category="Nature">Nature</button>
+                <button class="category" data-category="Abstract">Abstract</button>
+                <button class="category" data-category="Minimal">Minimal</button>
+                <button class="category" data-category="Aesthetic">Aesthetic</button>
+
+            </div>
+
+
+            <!-- WALLPAPER GALLERY -->
+
+            <div class="wallpaper-grid" id="wallpaperGrid">
+
+                <article class="wallpaper-card" data-category="Nature">
+                    <div class="wallpaper-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=700"
+                            alt="Mountain landscape"
+                        >
+
+                        <div class="card-actions">
+                            <button class="card-action"
+                                    data-action="save"
+                                    aria-label="Save wallpaper">
+                                <i data-lucide="bookmark"></i>
+                            </button>
+
+                            <button class="card-action"
+                                    data-action="favourite"
+                                    aria-label="Favourite wallpaper">
+                                <i data-lucide="heart"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="wallpaper-info">
+                        <div>
+                            <h3>Mountain Escape</h3>
+                            <p>Nature</p>
+                        </div>
+                    </div>
+                </article>
+
+
+                <article class="wallpaper-card" data-category="Abstract">
+                    <div class="wallpaper-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1557683316-973673baf926?w=700"
+                            alt="Abstract colourful wallpaper"
+                        >
+
+                        <div class="card-actions">
+                            <button class="card-action" data-action="save" aria-label="Save wallpaper">
+                                <i data-lucide="bookmark"></i>
+                            </button>
+
+                            <button class="card-action" data-action="favourite" aria-label="Favourite wallpaper">
+                                <i data-lucide="heart"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="wallpaper-info">
+                        <div>
+                            <h3>Abstract Flow</h3>
+                            <p>Abstract</p>
+                        </div>
+                    </div>
+                </article>
+
+
+                <article class="wallpaper-card" data-category="Nature">
+                    <div class="wallpaper-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=700"
+                            alt="Nature scenery"
+                        >
+
+                        <div class="card-actions">
+                            <button class="card-action" data-action="save" aria-label="Save wallpaper">
+                                <i data-lucide="bookmark"></i>
+                            </button>
+
+                            <button class="card-action" data-action="favourite" aria-label="Favourite wallpaper">
+                                <i data-lucide="heart"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="wallpaper-info">
+                        <div>
+                            <h3>Into Nature</h3>
+                            <p>Nature</p>
+                        </div>
+                    </div>
+                </article>
+
+
+                <article class="wallpaper-card" data-category="Minimal">
+                    <div class="wallpaper-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?w=700"
+                            alt="Minimal wallpaper"
+                        >
+
+                        <div class="card-actions">
+                            <button class="card-action" data-action="save" aria-label="Save wallpaper">
+                                <i data-lucide="bookmark"></i>
+                            </button>
+
+                            <button class="card-action" data-action="favourite" aria-label="Favourite wallpaper">
+                                <i data-lucide="heart"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="wallpaper-info">
+                        <div>
+                            <h3>Soft Minimal</h3>
+                            <p>Minimal</p>
+                        </div>
+                    </div>
+                </article>
+
+
+                <article class="wallpaper-card" data-category="Aesthetic">
+                    <div class="wallpaper-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=700"
+                            alt="Night sky wallpaper"
+                        >
+
+                        <div class="card-actions">
+                            <button class="card-action" data-action="save" aria-label="Save wallpaper">
+                                <i data-lucide="bookmark"></i>
+                            </button>
+
+                            <button class="card-action" data-action="favourite" aria-label="Favourite wallpaper">
+                                <i data-lucide="heart"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="wallpaper-info">
+                        <div>
+                            <h3>Midnight Dreams</h3>
+                            <p>Aesthetic</p>
+                        </div>
+                    </div>
+                </article>
+
+
+                <article class="wallpaper-card" data-category="Nature">
+                    <div class="wallpaper-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=700"
+                            alt="Sunrise landscape"
+                        >
+
+                        <div class="card-actions">
+                            <button class="card-action" data-action="save" aria-label="Save wallpaper">
+                                <i data-lucide="bookmark"></i>
+                            </button>
+
+                            <button class="card-action" data-action="favourite" aria-label="Favourite wallpaper">
+                                <i data-lucide="heart"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="wallpaper-info">
+                        <div>
+                            <h3>Golden Morning</h3>
+                            <p>Nature</p>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+            <p class="empty-state" id="emptyState" hidden>
+                No wallpapers found.
+            </p>
+
+        </section>
+
+
+        <!-- ================= COLLECTIONS ================= -->
+
+        <section class="page" id="collectionsPage">
+
+            <div class="welcome">
+                <p class="eyebrow">YOUR PERSONAL LIBRARY</p>
+                <h1>Explore <span>collections.</span></h1>
+                <p class="subtitle">Find wallpapers that match your mood.</p>
+            </div>
+
+            <div class="collection-list">
+
+                <button class="collection-item" data-collection="Nature">
+                    <i data-lucide="trees"></i>
+                    <div>
+                        <h3>Nature</h3>
+                        <p>Peaceful landscapes</p>
+                    </div>
+                    <i data-lucide="arrow-up-right"></i>
+                </button>
+
+                <button class="collection-item" data-collection="Abstract">
+                    <i data-lucide="shapes"></i>
+                    <div>
+                        <h3>Abstract</h3>
+                        <p>Creative backgrounds</p>
+                    </div>
+                    <i data-lucide="arrow-up-right"></i>
+                </button>
+
+                <button class="collection-item" data-collection="Aesthetic">
+                    <i data-lucide="sparkles"></i>
+                    <div>
+                        <h3>Aesthetic</h3>
+                        <p>Beautiful inspiration</p>
+                    </div>
+                    <i data-lucide="arrow-up-right"></i>
+                </button>
+
+                <button class="collection-item" data-collection="Minimal">
+                    <i data-lucide="square"></i>
+                    <div>
+                        <h3>Minimal</h3>
+                        <p>Simple and clean</p>
+                    </div>
+                    <i data-lucide="arrow-up-right"></i>
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= SAVED ================= -->
+
+        <section class="page" id="savedPage">
+
+            <div class="welcome">
+                <p class="eyebrow">YOUR PERSONAL LIBRARY</p>
+                <h1>Your <span>saved wallpapers.</span></h1>
+                <p class="subtitle">Wallpapers you've bookmarked.</p>
+            </div>
+
+            <div class="wallpaper-grid saved-grid"></div>
+
+            <div class="empty-panel saved-empty">
+                <i data-lucide="bookmark"></i>
+                <h3>No saved wallpapers yet</h3>
+                <p>Save wallpapers you love and they'll appear here.</p>
+            </div>
+
+        </section>
+
+
+        <!-- ================= NOTIFICATIONS ================= -->
+
+        <section class="page" id="notificationsPage">
+
+            <div class="welcome">
+                <p class="eyebrow">STAY UPDATED</p>
+                <h1>Your <span>notifications.</span></h1>
+                <p class="subtitle">Updates and announcements from Pixly.</p>
+            </div>
+
+            <div class="empty-panel">
+                <i data-lucide="bell-ring"></i>
+                <h3>You're all caught up</h3>
+                <p>There are no new notifications right now.</p>
+            </div>
+
+        </section>
+
+
+        <!-- ================= FAVOURITES ================= -->
+
+        <section class="page" id="favouritesPage">
+
+            <div class="welcome">
+                <p class="eyebrow">YOUR COLLECTION</p>
+                <h1>Your <span>favourites.</span></h1>
+                <p class="subtitle">All the wallpapers you love.</p>
+            </div>
+
+            <div class="wallpaper-grid favourite-grid"></div>
+
+            <div class="empty-panel favourite-empty">
+                <i data-lucide="heart"></i>
+                <h3>No favourites yet</h3>
+                <p>Add wallpapers to your favourites to find them here.</p>
+            </div>
+
+        </section>
+
+
+        <!-- ================= PROFILE ================= -->
+
+        <section class="page" id="profilePage">
+
+            <div class="welcome">
+                <p class="eyebrow">YOUR ACCOUNT</p>
+                <h1>Your <span>profile.</span></h1>
+                <p class="subtitle">Manage your Pixly account.</p>
+            </div>
+
+            <div class="profile-card">
+
+                <div class="avatar">P</div>
+
+                <h2>Welcome to Pixly</h2>
+
+                <p>Your personal Pixly space.</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= SETTINGS ================= -->
+
+        <section class="page" id="settingsPage">
+
+            <div class="welcome">
+                <p class="eyebrow">PERSONALIZE PIXLY</p>
+                <h1>Your <span>settings.</span></h1>
+                <p class="subtitle">Customize your experience.</p>
+            </div>
+
+            <div class="settings-list">
+
+                <div class="setting-item">
+
+                    <div>
+                        <h3>Appearance</h3>
+                        <p>Switch between dark and light mode.</p>
+                    </div>
+
+                    <button class="setting-theme" id="settingsTheme">
+                        Change
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= MOBILE NAVIGATION ================= -->
+
+    <nav class="bottom-nav" aria-label="Mobile navigation">
+
+        <button class="mobile-nav-item active" data-page="homePage">
+            <i data-lucide="house"></i>
+            <span>Home</span>
+        </button>
+
+        <button class="mobile-nav-item" data-page="collectionsPage">
+            <i data-lucide="layers"></i>
+            <span>Collections</span>
+        </button>
+
+        <button class="mobile-nav-item" data-page="profilePage">
+            <i data-lucide="user-round"></i>
+            <span>Profile</span>
+        </button>
+
+    </nav>
+
+</div>
+
+<script type="module" src="script.js"></script>
+
+</body>
+</html>
